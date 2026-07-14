@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0a0e1a;
+  --color-navy-light: #111827;
+  --color-navy-lighter: #1a2035;
+  --color-navy-border: #1e2a45;
+  --color-cyan: #00f0ff;
+  --color-cyan-dim: #00f0ff33;
+  --color-magenta: #ff0066;
+  --color-magenta-dim: #ff006633;
+  --color-amber: #ffaa00;
+  --color-amber-dim: #ffaa0033;
+  --color-green: #00ff88;
+  --color-green-dim: #00ff8833;
+  --color-red: #ff3355;
+  --color-red-dim: #ff335533;
+  --color-text-primary: #e0e6f0;
+  --color-text-secondary: #8892a8;
+  --color-text-muted: #4a5568;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-heading: "Space Grotesk", sans-serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-navy);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-navy-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Glow effects */
+.glow-cyan {
+  box-shadow: 0 0 15px var(--color-cyan-dim), 0 0 30px #00f0ff15;
+}
+.glow-magenta {
+  box-shadow: 0 0 15px var(--color-magenta-dim), 0 0 30px #ff006615;
+}
+.glow-green {
+  box-shadow: 0 0 15px var(--color-green-dim), 0 0 30px #00ff8815;
+}
+.glow-amber {
+  box-shadow: 0 0 15px var(--color-amber-dim), 0 0 30px #ffaa0015;
+}
+.glow-red {
+  box-shadow: 0 0 15px var(--color-red-dim), 0 0 30px #ff335515;
+}
+
+/* Pulse animation */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Scanline effect */
+.scanline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    #00f0ff05 2px,
+    #00f0ff05 4px
+  );
+  pointer-events: none;
+}
+
+/* Fade in animation */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.3s ease-out;
+}
+
+/* Copy toast — float up and fade out near cursor */
+@keyframes fade-up-out {
+  0% { opacity: 1; transform: translateY(0); }
+  70% { opacity: 1; transform: translateY(-12px); }
+  100% { opacity: 0; transform: translateY(-20px); }
+}
+.animate-fade-up {
+  animation: fade-up-out 1.2s ease-out forwards;
+}
